@@ -1,0 +1,9 @@
+AI / Machine Learning Intern
+
+We are looking for an enthusiastic intern with Python programming skills and an interest in machine learning. The ideal candidate has basic knowledge of SQL, data analysis, Pandas, NumPy, and scikit-learn. Familiarity with Git, statistics, and data visualization is a plus.
+
+Responsibilities:
+- Prepare and clean datasets using Python and Pandas.
+- Support exploratory data analysis and visualization.
+- Learn and implement basic machine learning workflows.
+- Collaborate with the team using Git.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerMatch compares a resume with a job description using transparent NLP techniques.">
+  <title>CareerMatch — Resume Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">C</span>
+        <span>career<span class="brand-light">match</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#analyzer"><span class="nav-icon">⌕</span> Resume analyzer</a>
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon">◈</span>
+          <strong>Your data stays yours</strong>
+          <p>Resumes are processed in memory and are not saved by this demo.</p>
+        </div>
+        <div class="version">CAREERMATCH <span>·</span> v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="analyzer">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Resume analyzer</strong></div>
+        <div class="top-status"><span class="status-dot"></span> Analysis engine ready</div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">CAREER INTELLIGENCE</div>
+          <h1>Find your <span>career fit.</span></h1>
+          <p class="subheading">See how your resume aligns with the role you want — and discover what to strengthen next.</p>
+        </div>
+        <div class="heading-decoration" aria-hidden="true"><div class="deco-ring ring-one"></div><div class="deco-ring ring-two"></div><div class="deco-dot"></div></div>
+      </section>
+
+      <section class="input-grid">
+        <article class="panel resume-panel">
+          <div class="panel-title-row">
+            <div class="step-badge">01</div>
+            <div><h2>Your resume</h2><p>Upload a PDF to get started</p></div>
+          </div>
+          <label class="upload-zone" id="drop-zone" for="resume-file">
+            <input id="resume-file" type="file" accept=".pdf,application/pdf">
+            <span class="upload-icon">↑</span>
+            <strong id="upload-title">Drop your resume here</strong>
+            <span id="upload-subtitle">or <u>browse files</u> from your device</span>
+            <small>PDF only · Maximum 5 MB</small>
+          </label>
+          <div class="file-note"><span class="tiny-check">✓</span> Text-based PDFs work best. Scanned image PDFs are not supported in this version.</div>
+        </article>
+
+        <article class="panel job-panel">
+          <div class="panel-title-row">
+            <div class="step-badge">02</div>
+            <div><h2>Target position</h2><p>Paste the job description</p></div>
+          </div>
+          <label class="field-label" for="job-description">JOB DESCRIPTION</label>
+          <textarea id="job-description" placeholder="Paste the responsibilities, requirements, and skills from the job posting here..."></textarea>
+          <div class="textarea-footer"><span>Include the required skills for a more useful comparison.</span><span id="char-count">0 characters</span></div>
+        </article>
+      </section>
+
+      <div class="action-row">
+        <p><span class="info-icon">i</span> Your resume is analyzed locally by this app's Python backend.</p>
+        <button id="analyze-button" class="primary-button" disabled>Analyze compatibility <span>→</span></button>
+      </div>
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+      <div id="loading" class="loading-state" hidden><span class="spinner"></span><span>Analyzing your resume and matching skills...</span></div>
+
+      <section id="results" class="results-section" hidden>
+        <div class="results-heading">
+          <div><div class="eyebrow">YOUR ANALYSIS</div><h2>Compatibility overview</h2><p id="result-filename">Analysis results</p></div>
+          <button id="reset-button" class="secondary-button">New analysis ↗</button>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="panel score-panel">
+            <div class="metric-label">OVERALL MATCH SCORE <span class="tooltip" title="A heuristic combining text similarity and detected skill coverage.">?</span></div>
+            <div class="score-content">
+              <div class="score-ring" id="score-ring"><div><strong id="match-score">0%</strong><span>match</span></div></div>
+              <div class="score-copy"><strong id="score-title">Your match snapshot</strong><p id="score-description">A comparison of your resume and the target role.</p></div>
+            </div>
+          </article>
+          <article class="panel metric-card">
+            <div class="metric-label">TEXT SIMILARITY</div><div class="metric-number" id="text-similarity">0<span>%</span></div>
+            <p>TF-IDF + cosine similarity</p><div class="metric-track"><span id="text-bar"></span></div>
+          </article>
+          <article class="panel metric-card">
+            <div class="metric-label">SKILL COVERAGE</div><div class="metric-number" id="skill-coverage">0<span>%</span></div>
+            <p><span id="matched-count">0</span> of <span id="required-count">0</span> detected skills</p><div class="metric-track purple"><span id="skill-bar"></span></div>
+          </article>
+        </div>
+
+        <div class="detail-grid">
+          <article class="panel skills-panel">
+            <div class="section-title"><div><h3>Skills breakdown</h3><p>Detected from the two documents</p></div><span class="section-symbol">✳</span></div>
+            <div class="skill-group"><div class="skill-heading"><span class="legend-dot green"></span><strong>Matched skills</strong><span id="matched-total" class="count-pill">0</span></div><div id="matched-skills" class="skill-list"><span class="empty-state">No matching skills detected.</span></div></div>
+            <div class="skill-group"><div class="skill-heading"><span class="legend-dot orange"></span><strong>Skills to develop</strong><span id="missing-total" class="count-pill">0</span></div><div id="missing-skills" class="skill-list"><span class="empty-state">No missing skills detected.</span></div></div>
+            <div class="skill-group"><div class="skill-heading"><span class="legend-dot blue"></span><strong>Other resume skills</strong><span id="additional-total" class="count-pill">0</span></div><div id="additional-skills" class="skill-list"><span class="empty-state">No additional skills detected.</span></div></div>
+          </article>
+          <article class="panel recommendations-panel">
+            <div class="section-title"><div><h3>Recommendations</h3><p>Practical ways to strengthen your profile</p></div><span class="section-symbol">✧</span></div>
+            <div id="recommendations" class="recommendation-list"></div>
+            <div class="method-note"><strong>How is this calculated?</strong><p>Overall score = 60% text similarity + 40% detected skill coverage. The skill vocabulary is rule-based and can miss skills outside its current list.</p></div>
+          </article>
+        </div>
+        <p id="disclaimer" class="disclaimer"></p>
+      </section>
+
+      <footer class="footer"><span>CareerMatch</span><span>Built with Python · Flask · scikit-learn</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
