@@ -146,6 +146,3 @@ More detailed resume improvement suggestions.
 
 Support for comparing resumes against multiple job descriptions.
 
-⚠️ Disclaimer
-
-CareerMatch is an educational portfolio project. Its matching score is based on text similarity and predefined skill extraction rules. It should not be considered a definitive evaluation of a candidate's qualifications or hiring probability.
